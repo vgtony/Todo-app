@@ -1,27 +1,32 @@
-import "./App.css";
+import { useForm, type SubmitHandler } from "react-hook-form";
 
-const tasks = [];
-const taskTitle = "";
-const taskNotes = "";
-
-const addTask = () => {
-  const newTask = {
-    title: taskTitle,
-    notes: taskNotes,
-  };
-  tasks.push(newTask);
+type FormValues = {
+  taskTitle: string;
+  taskDescription: string;
 };
 
 function App() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>();
+  const onSubmit: SubmitHandler<FormValues> = (data) => console.log(data);
+
   return (
-    <div>
-      <input value={taskTitle} type="text" placeholder="Add a task title..." />
-      <textarea
-        value={taskNotes}
-        placeholder="Add a task description..."
-      ></textarea>
-      <button onClick={addTask}>Add Task</button>
-    </div>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input
+        defaultValue="taskTitle"
+        {...register("taskTitle", { required: true })}
+      />
+      <input
+        defaultValue="taskDescription"
+        {...register("taskDescription", { required: true })}
+      />
+      {errors.taskTitle && <span>This field is required</span>}
+      {errors.taskDescription && <span>This field is required</span>}
+      <input type="submit" />
+    </form>
   );
 }
 
